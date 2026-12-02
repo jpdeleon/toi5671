@@ -1,0 +1,723 @@
+% mnras_template.tex 
+%
+% LaTeX template for creating an MNRAS paper
+%
+% v3.0 released 14 May 2015
+% (version numbers match those of mnras.cls)
+%
+% Copyright (C) Royal Astronomical Society 2015
+% Authors:
+% Keith T. Smith (Royal Astronomical Society)
+
+% Change log
+%
+% v3.0 May 2015
+%    Renamed to match the new package name
+%    Version number matches mnras.cls
+%    A few minor tweaks to wording
+% v1.0 September 2013
+%    Beta testing only - never publicly released
+%    First version: a simple (ish) template for creating an MNRAS paper
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Basic setup. Most papers should leave these options alone.
+\documentclass[fleqn,usenatbib]{mnras}
+% \draft
+
+% MNRAS is set in Times font. If you don't have this installed (most LaTeX
+% installations will be fine) or prefer the old Computer Modern fonts, comment
+% out the following line
+\usepackage{newtxtext,newtxmath}
+% Depending on your LaTeX fonts installation, you might get better results with one of these:
+%\usepackage{mathptmx}
+%\usepackage{txfonts}
+
+% Use vector fonts, so it zooms properly in on-screen viewing software
+% Don't change these lines unless you know what you are doing
+\usepackage[T1]{fontenc}
+\usepackage{ae,aecompl}
+
+%%%%% AUTHORS - PLACE YOUR OWN PACKAGES HERE %%%%%
+
+% Only include extra packages if you really need them. Common packages are:
+\usepackage{graphicx}	% Including figure files
+\usepackage{amsmath}	% Advanced maths commands
+% \usepackage{amssymb}	% Extra maths symbols
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%% AUTHORS - PLACE YOUR OWN COMMANDS HERE %%%%%
+
+% Please keep new commands to a minimum, and use \newcommand not \def to avoid
+% overwriting existing commands. Example:
+%\newcommand{\pcm}{\,cm$^{-2}$}	% per cm-squared
+\usepackage{ulem}
+\usepackage{url}
+\usepackage{xspace}
+\usepackage{comment}
+\usepackage[flushleft]{threeparttable}
+\graphicspath{ {./figures/} }
+\input{newcommands.tex}
+\input{revision_values.tex}
+
+%%%%% ================ ORCID ================ %%%%%
+%  https://tex.stackexchange.com/questions/445563/ieeetran-how-to-include-orcid-in-tex-pdf-with-pdflatex/445583#445583
+% See also \usepackage{orcidlink}
+\usepackage{scalerel}
+\usepackage{tikz}
+\usetikzlibrary{svg.path}
+
+\definecolor{orcidlogocol}{HTML}{A6CE39}
+\tikzset{
+  orcidlogo/.pic={
+    \fill[orcidlogocol] svg{M256,128c0,70.7-57.3,128-128,128C57.3,256,0,198.7,0,128C0,57.3,57.3,0,128,0C198.7,0,256,57.3,256,128z};
+    \fill[white] svg{M86.3,186.2H70.9V79.1h15.4v48.4V186.2z}
+                 svg{M108.9,79.1h41.6c39.6,0,57,28.3,57,53.6c0,27.5-21.5,53.6-56.8,53.6h-41.8V79.1z M124.3,172.4h24.5c34.9,0,42.9-26.5,42.9-39.7c0-21.5-13.7-39.7-43.7-39.7h-23.7V172.4z}
+                 svg{M88.7,56.8c0,5.5-4.5,10.1-10.1,10.1c-5.6,0-10.1-4.6-10.1-10.1c0-5.6,4.5-10.1,10.1-10.1C84.2,46.7,88.7,51.3,88.7,56.8z};
+  }
+}
+
+\newcommand\orcid[1]{\href{https://orcid.org/#1}{\mbox{\scalerel*{
+\begin{tikzpicture}[yscale=-1,transform shape]
+\pic{orcidlogo};
+\end{tikzpicture}
+}{|}}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%% TITLE PAGE %%%%%%%%%%%%%%%%%%%
+
+% Title of the paper, and the short title which is used in the headers.
+% Keep the title short and informative.
+\title[The TOI-5671 transit candidate]{A short-period giant planet candidate transiting the fainter star in the TOI-5671 pair}
+
+%{Discovery and validation of a sub-Neptune orbiting a bright, young field star at 40 pc}
+% The list of authors, and the short list which is used in the headers.
+% If you need two or more lines of authors, add an extra line using \newauthor
+
+\input{authors.tex}
+
+% These dates will be filled out by the publisher
+\date{}
+
+% Enter the current year, for the copyright statements etc.
+\pubyear{}
+
+% Don't change these lines
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+
+% Abstract of the paper
+\begin{abstract}
+TESS detected a periodic transit near the bright star TOI-5648. Simultaneous, spatially resolved photometry with MuSCAT3 locates the dip on its fainter companion, TOI-5671. In $z_s$ we measure a depth of \hostDepth, while the one-sided upper limit on a dip on TOI-5648 is \neighborLimit. The four optical passbands are consistent with a common radius ratio. For the Subaru/IRD relative velocities, a circular orbit tied to the photometric ephemeris is favored over a constant velocity by a Bayes factor of \rvBF\ under a shared nightly-noise model. The conditional planet mass and radius are \releasebMcompanionMjup~\mjup\ and \releasebRcompanionRjup~\rjup. Unresolved eclipsing blends remain possible, and we retain the candidate designation.
+% next only to TOI-5205~b
+% The system offers a unique opportunity to study whether secular orbital migration caused by the primary star can explain the short orbit of the planet.
+%offer a unique opportunity to explore whether a possible depletion of refractories in a binary system could be inhibited by the presence of a massive planet.
+
+\end{abstract}
+
+% Select between one and six entries from the list of approved keywords.
+% Don't make up new ones.
+\begin{keywords}
+techniques: spectroscopic – techniques: radial velocities – planets and satellites: detection – stars: individual:
+\target
+%https://academic.oup.com/DocumentLibrary/mnras/keywords.pdf
+\end{keywords}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \tableofcontents
+
+\section{Introduction}
+    
+    % The tendency for giant planets to orbit more metal-rich stars is well known for FGKtype stars (e.g., Fischer & Valenti 2005; Johnson et al. 2010; Sousa et al. 2011), but as of yet this trend has not been identified for M dwarfs with a high statistical significance (e.g., Gaidos & Mann 2014). 
+
+    Since the discovery of the first gas giant exoplanets, studies have shown that the occurrence of these planets around FGK stars is positively correlated with stellar metallicity. %(Gonzalez 1997; Santos et al. 2001; Fischer&  Valenti  2005;  Wang  &  Fischer  2015;  Petigura  et  al.2018; Narang et al. 2018; Osborn & Bayliss 2020)
+    Recent discoveries of giant exoplanets orbiting M dwarf stars, or GEMS hereafter, show tentative evidence of this correlation \cite[e.g., ][]{2023Hartman, 2023Kagetani}. In particular, M dwarfs hosting giant planets appear to have higher median metallicity of [Fe/H] = 0.27 compared to those M dwarfs hosting non-giants which have median metallicity centered around Solar metallicity, although a larger unbiased sample with homogeneously derived metallicity measurements is needed to confirm this trend \citep{2024Han, 2024Gore}.
+    Recent occurrence rate estimates of GEMS range from 0.27 $\pm$ 0.09\% \citep{2023Gan,2023Bryant}. 
+    The occurrence rate of GEMS with $M_P \sin i > 1 M_J$ %out to the water snow line 
+    drops to upper limit of 1.5\% at 95\% confidence for mid-to-late M dwarfs \citep{2023Pass}.
+    % There is an emerging trend where M dwarfs with close-in giant planets tend to have high metallicity, which may indicate that they formed in the core accretion model. are rare. 
+    % For comparison, hot Jupiters (defined as orbital period P$\eq$10 days, radius Rp$\geq 7 R_{\oplus}$) have occurrence rate of 0.27\% $\pm$ 0.09\% for hot Jupiters around early-type M dwarfs 
+    %0.41 $\pm$ 0.10\% \citet{2019Zhou}.
+    %HJ OR decreased in age: https://ui.adsabs.harvard.edu/abs/2023AJ....166..209M/abstract
+    % GEMS have been theoretically expected to have only earlier type M dwarf hosts (Burn et al. 2021), which agrees with current observations. The updated transiting GEMS sample still appears to show a higher occurrence rate for earlier type M dwarfs as opposed to the non-giants (Rp ≲ 8 R⊕). Conversely, the non-giants have been observed with all M-type hosts, and both lateM and early-M non-giants’ hosts span a wide range of metallicity (Figure 10).
+    
+    Are GEMS distinct from the hot Jupiter population? To answer this question, we need more sample to begin statistical studies of this relatively new population. In particular, \citet{2024aKanodia} estimated about 40 GEMS are needed to differentiate between populations.
+    
+We investigate which component of the TOI-5648/TOI-5671 pair produces the TESS transit and whether the relative velocities support a planetary companion.
+
+    
+\section{Observations}
+    \label{sec:obs}
+    \subsection{Photometry}
+    % PC+ VPC+ qlp-s50-23863105 Sectors:[50] SG4:[IRD-intensive]: [P=3.3079817] [Original candidate TIC 23863106, TOI-5648.01 and then SG1 TOI-5648.11 for the neighbor found in faint-star QLP search; Allyson Bieryla/KeplerCam observed an egress on 20220608 in ip and confirmed an ~on-time ~80 ppt event in this star using an uncontaminated 3.4" target aperture. TIC v8 gives R* = 0.41 Rsun. 
+    \label{sec:phot}
+        We conducted photometric observations used for our transit analyses including the data taken with \tess, follow-up with \muscat and several ground-based telescopes. The data excluding the archival ones are summarized in Table~\ref{tab:phot}.
+    
+    \subsubsection{\tess discovery} 
+    \label{sec:tess}
+
+    % VPC+ VPC+ qlp-s50-23863105 Sectors:[50] SG4:[IRD-intensive]: [P=3.3079817] [Original candidate TIC 23863106, TOI-5648.01 and then SG1 TOI-5648.11 for the neighbor found in faint-star QLP search
+    
+TESS observed the field in sectors 16 and 23 at 30-minute cadence.
+
+The sector 50 observations have a 10-minute cadence.
+% https://tess.mit.edu/tess-year-2-observations/
+        The 10-minute cadence data was processed by the Quick Look Pipeline \citep[QLP; ][]{2022KunimotoQLP} and the 30-minute cadence data was processed by the DIAMANTE pipeline \citep{2020MontaltoDIAMANTE}.
+        As part of the faint-star QLP search, the planet candidate was alerted at TOI releases portal\footnote{\url{https://tess.mit.edu/toi-releases/}} on 2022 Jul 7 as a TESS Object of Interest \citep[TOI; ][]{2021GuerreroTOI} with a planet candidate (PC) disposition and is listed on the Exoplanet Follow-up Observing Program (ExoFOP)\footnote{\url{https://exofop.ipac.caltech.edu/tess/}} web page as having a period of \TOIperiod and a transit depth of about \TOIdepth. However, the original candidate was announced as TOI-5648.01 owing to the brighter nearby star unresolved in \tess photometry. Follow-up photometric observations determined the signal actually originates from the \target (See \S~\ref{sec:keplercam}) and the candidate has been correctly identified as TOI-5671.01 thereafter.
+        
+        At the time of writing, only sector 50 from QLP and sector 16 from DIAMANTE light curves are available at MAST\footnote{\url{https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html}}. Upon visual inspection, both light curves suffer from large systematics. In the following, we describe a custom pipeline we used to produce homogeneous and higher quality light curves. 
+        
+        We extracted light curves for all available TESS FFIs using the \tess Gaia light curve pipeline \citep[TGLC; ][]{2023HanBrandt}.
+        % The CPM's main idea is to model a single pixel's light curve as a linear combination of several other pixels' light curves taking into account over-fitting using L2 (Ridge) regularization.
+        We followed the TGLC python library\footnote{The tutorial written in Jupyter notebook is found here: \url{https://github.com/TeHanHunter/TESS_Gaia_Light_Curve}}
+        % \footnote{The tutorial written in Jupyter notebook is found here: \url{https://github.com/soichiro-hattori/unpopular}} 
+        to generate the final light curves as shown in Fig~\ref{fig:tglc_lcs}. The $\sim$4-day gap in the middle of each sector is due to data downlink and telescope re-pointing. The extraction retained cadences passing both TESS and TGLC quality flags and used the calibrated PSF flux. We omitted nonfinite entries.
+
+        We used the TGLC series for the timing and eclipse diagnostics.
+        % \textcolor{red}{What could be the reason why CPM is superior than eleanor? Perhaps CPM is more appropriate for faint targets in \tess bandpass where systematics is large whereas eleanor only implements simple aperture photometry and SavGol systematics filtering or detrending. Try also \url{https://github.com/ernewton/THYMEffi}.}
+
+        % \begin{figure*}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/tess_cpm_lightcurves.png}
+        %     \caption{TESS light curves for each sector obtained from Full Frame Images using the Causal Pixel Model.}
+        %     \label{fig:cpm_lcs}
+        % \end{figure*} 
+
+        % \begin{figure*}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/tess_cpm_eleanor_lc_comparison.png}
+        %     \caption{Comparison between the light curves produced using the \eleanor and the \cpm pipelines. Transit depths in \eleanor light curves appear substantially shallower than those in \cpm light curves due to flux dilution by the nearby star \primary.
+        %     despite using identical 7-pix wide rectangular apertures centered on the target.
+        %     }
+        %     \label{fig:cpm_vs_ele}
+        % \end{figure*}
+
+        % \begin{figure*}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/tess_s50_tls.pdf}
+        %     \caption{TLS periodogram. Transit search using transit least squares.}
+        %     \label{fig:tls}
+        % \end{figure*} 
+
+        \begin{figure*}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/tess_tglc_s23_tls_review.pdf}
+            \caption{Summary results from independent transit search using \tls on TESS-Gaia light curves (TGLC) in sector 23.}
+            \label{fig:tglc_lcs}
+        \end{figure*} 
+
+    \subsubsection{FLWO-1.2m/KeplerCam follow-up}
+    \label{sec:keplercam}
+    % PI Allyson Bieryla
+        We observed an egress of \target on 2022 June 08 UT using KeplerCam camera with Sloan-i filter (i') filter mounted on the 1.2m FLWO telescope located in Fred Lawrence Whipple Observatory at Mount Hopkins, Arizona, USA and confirmed an ~on-time 80~ppt event in \target using a 3.4" target aperture. KeplerCam is a 4096$\times$4096 Fairchild CCD 486 detected which has a field-of-view of 23'x23' and an image scale of 0.672" pix$^{-1}$ when binned by 2. Transit observations were scheduled using the TESS Transit Finder, a customized version of the TAPIR package \citep{Jensen:2013}. Observations were reduced using standard IDL routines, and photometry using a 5 pixel (3.36") aperture was performed using AstroImageJ \citep{Collins:2017}.
+
+        % The KeplerCam CCD on the 1.2m telescope at the Fred Lawrence Whipple Observatory (FLWO) at Mount Hopkins, Arizona was used to observe the \target. Observations were taken in the Sloan-i filter on UT 2022 June 6. KeplerCam is a 4096$\times$4096 Fairchild CCD 486 detected which has a field-of-view of 23'x23' and an image scale of 0.672" pix$^{-1}$ when binned by 2. Transit observations were scheduled using the TESS Transit Finder, a customized version of the TAPIR package \citep{Jensen:2013}. Observations were reduced using standard IDL routines and photometry using a 5 pixel (3.36") aperture was performed using AstroImageJ \citep{Collins:2017}. 
+
+
+\subsubsection{LCO-Haleakala-0.4m/SBIG follow-up}
+    % PI Relles: Howie Relles/LCO-HAL-0m4 analyzed full on 20220621 in zs and detected a 1.0 min. early, 76.61 ppt depth transit in an uncontaminated 3.1" target aperture. Rick Schwarz/LCO-McD-1m0 analyzed a full on 20230326 in V and detected an on-time 93 ppt (Rp/R*)^2=76 ppt transit using an uncontaminated 2.7" target aperture. 
+        We observed a full transit on 2022 Jun 21 UT using the SBIG camera with $z_s$ filter mounted on the 0.4m LCO telescope in Haleakala observatory in Hawaii, USA and detected a 1.0 minute early, 76.6~ppt depth transit in a 3.1" target aperture.
+
+    \subsubsection{LCO-Haleakala-2m/\muscat follow-up}
+    \label{sec:muscat}
+MuSCAT3 observed a full transit from Haleakala on July 1 UT (June 30 local). We extracted simultaneous $z_s$ light curves using \apRadius\ apertures and a common ensemble of comparison stars. The median image FWHM was \pairSeeing. We fitted a linear time trend and a full-transit box to the baseline and transit interior, excluding ingress and egress. The mean deficit during full transit was \hostDepth\ on TOI-5671. A ten-minute block bootstrap gives a one-sided upper limit of \neighborLimit\ on the brighter star (\limitCoverage). Figure~\ref{fig:pair} identifies both apertures.
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/resolved_pair.pdf}
+\caption{MuSCAT3 $z_s$ frame and simultaneous differential light curves. The fainter star is Gaia DR3 \gaiaid, the brighter star is Gaia DR3 \neighborGaia. Lines join ten-minute means.}
+\label{fig:pair}
+\end{figure*}
+
+    \subsubsection{LCO-McDonald-1m/Sinistro follow-up}
+    % Rick Schwarz & Roberto Zambelli: Roberto Zambelli/LCO-MCD-1m0 analyzed a full on 20230428 in gp and detected an on time (Rp/R*)^2=74 ppt transit in a 3.1" target aperture. 
+        
+        We observed a full transit on 2023 Mar 26 UT using the Sinistro camera with V filter mounted on the 1m LCO in McDonald Observatory in Texas, USA and detected an on-time 93~ppt $(Rp/R*)^2$=76 ppt transit using a 2.7" target aperture. We observed another full transit on 2023 Apr 28 in g' filter and detected an on time $(R_p/R*)^2$=74 ppt transit using a 3.1" target aperture.
+
+    \subsubsection{Artemis-1m/SPECULOOS-North follow-up}
+    % PI K. Barkaoui: K. Barkaoui/SPECULOOS-N observed a full on 20230414 in I+z and detected ~73ppt events using an uncontaminated 3.5" target aperture. On hold awaiting statistical validation or RV confirmation. 
+        We observed a full transit on 2023 Apr 14 UT using the SPECULOOS-North cameras with I$+$z filters mounted on the 1m Artemis telescope in Teide Observatory in Tenerife, Spain and detected 73~ppt event using a 3.5" target aperture.
+
+
+\begin{figure*}
+        \centering
+        \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/all_lc_review.pdf}
+\caption{Photometry-only fit. The residuals use the same posterior prediction as the plotted transit.}
+        \label{fig:all_lcs}
+    \end{figure*}
+
+    \begin{table*}
+        \centering
+\caption{Ground-based follow-up observations. The MuSCAT3 seeing and aperture refer to the resolved $z_s$ extraction.}
+
+        \input{tables/tab_obs}
+        \label{tab:follow-up}
+    \end{table*}
+    
+        \begin{table}
+            \centering
+            \caption{\target photometric data.}
+            \input{tables/tab_phot}
+            \label{tab:phot}
+            \begin{tablenotes}
+                \small
+\item Times and normalized fluxes are excerpted from the joint-fit MuSCAT3 input files.
+
+            \end{tablenotes}
+        \end{table}
+
+    \subsubsection{Archival SWASP}
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/lc_SWASP.png}
+\caption{SuperWASP photometry of the unresolved pair, cataloged under TOI-5648.}
+            \label{fig:swasp}
+        \end{figure}
+
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/lc_SWASP_gls.png}
+\caption{Generalized Lomb--Scargle periodogram of the blended SuperWASP photometry. Any modulation could come from either component.}
+            \label{fig:gls}
+        \end{figure}
+
+    
+    \subsection{Spectroscopy}
+    \label{sec:spec}
+    
+        We conducted several high resolution spectroscopic observations to characterize the host star and to measure the RV variation induced by an orbiting companion. In the following, we describe our observations first and then derive the mass of the companion. The measurements are given in Table~\ref{tab:rv}, and shown in Figure~\ref{fig:rv}.
+    
+        \subsubsection{Subaru/IRD}
+        We observed TOI-5671 with the InfraRed Doppler (IRD) instrument \citep{2018Kotani} mounted on the 8.2 m Subaru telescope from 2023 April 6 to August 5 HST under the Subaru-IRD intensive program (ID: S23A-067I). The IRD is a fiber-fed near-infrared spectrograph with the wavelength range of 930 to 1740 nm and spectral resolution of $R\sim70000$. The integration time per exposure was set to 1800 s with the signal-to-ratio of 14-24 around 1 $\mu$m.
+    
+    \begin{table}
+        \centering
+\caption{Relative Subaru/IRD velocities and internal uncertainties for all fitted exposures.}
+
+        \input{tables/tab_rv}
+        \label{tab:rv}
+        \begin{tablenotes}
+            \small
+\item Times follow the BJD column supplied with the reduction. The absolute RV zero point and pipeline time scale are unverified.
+
+        \end{tablenotes}
+    \end{table}
+    
+    \subsection{\gaia astrometry and spectrophotometry} \label{sec:gaia}
+    
+The host is Gaia DR3 \gaiaid. Gaia resolves the brighter star at a separation of \pairSep.
+
+        
+        Its Gaia BP-RP of 2.6 is almost similar to that of the nearby star TOI 5648 which indicates comparable colors. 
+        
+        % We further leverage \gaia DR2 to search for direct and indirect evidence of potential contaminating sources. In our sample, we can probe \gaia DR2 sources separated from the target as close as 1\arcsec.  
+        % \gaia DR2 can also be useful to look for hints of binarity. \citet{2018EvansGaiaBinarity} proposed that systems with large Astrometric Goodness of Fit of the astrometric solution for the source in the Along-Scan direction ($\verb|GOF_AL|>20$)) and Astrometric Excess Noise  significance ($\verb|D|>5$)\footnote{For details, see: \url{https://gea.esac.esa.int/archive/documentation/GDR2/Gaia_archive/chap_datamodel/sec_dm_main_tables/ssec_dm_gaia_source.html}} are plausibly poorly-resolved binaries. 
+        % Stars that are exceptionally bright or have high proper motion are proposed to explain the large offset due causing difficulties in modeling saturated or fast-moving stars, rather than unresolved binarity. We found $\verb|GOF_AL|=7.0$ and $\verb|D|=0$ for \target which are well below the aforementioned empirically-motivated cutoffs, indicating the target is indeed single.
+    
+    
+    \subsection{Palomar AO imaging} 
+    % PI Ciardi (sent email)
+    \label{sec:ao}
+Palomar/PHARO observed the field in H continuum. The archived contrast samples give \aoInner\ and \aoOuter\ (Fig.~\ref{fig:ao}). The nonzero samples span \aoRange. The recovery threshold is undocumented, so we use the curve as a brightness constraint and leave the detection completeness undetermined.
+
+        \begin{figure}
+            \begin{center}
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/pharo_hcont_curve_review.pdf}
+\caption{PHARO H-continuum contrast relative to the host as a function of angular separation.
+            \label{fig:ao}}
+            \end{center}
+        \end{figure}
+        
+\section{Analyses} \label{sec:star}
+
+    \subsection{Host star characterization}
+TOI-5671 (\ticid) and TOI-5648 (TIC 23863106) share common proper motion. Their angular separation of \pairSep\ corresponds to a projected separation of about \projectedSep.
+
+
+% | Property            | Secondary (Host)     | Primary
+    % |---------------------|----------------------| 
+    % | Gaia DR3            | 1485436090253564928  | 1485436090253565056
+    % | RA                  | 211.0092117          | 211.0095880  
+    % | DEC                 | 38.6183331           | 38.6202475 
+    % | Gmag                | 16.023               | 14.997    
+    % | Bp-Rp               | 2.591                | 2.260  
+    % | Voff(km/s)          | 0.000                | 0.578   
+    % | Sep(deg)            | 0.0000               | 0.0019 
+    % | 3D(pc)              | 0.0000               | 0.8736
+    % | Vr(pred)            | -1.75                | -1.75   
+    % | Vr(obs)             | nan                  | -19.82  
+    % | Vrerr               | nan                  | 3.65      
+    % | Plx(mas)            | 6.074                | 6.107
+    % | SpT                 | M3.3                 | M2.1 
+    % | FnuvJ               | nan                  | 0.000187
+    % | W1-W3               | 0.39                 | 0.39 
+    % | RUWE                | 1.031                | 1.046    
+    % | XCrate              | nan                  | nan
+    % | RVsrc               | None                 | Gaia DR3
+    \subsubsection{IRD spectra modeling}
+        Due to the low SNR of TOI-5671's spectra, we did not deconvolve each IRD spectrum with the instrumental profile of the spectrograph, but we removed the telluric features of each and combined multiple frames after aligning the spectra to the reference wavelength similar to \citep{2021Hirano, 2024Kuzuhara}. 
+        
+        Using this template spectrum, we determined the effective temperature and metallicity of the host star by fitting the equivalent widths (EWs) of the synthetic spectra on a line-by-line basis, following the procedure in \citet{2020Ishikawa, 2022Ishikawa}. 
+        Using an iterative Gaussian fitting to the EW of the temperature-sensitive FeH molecular lines, we found that the synthetic spectra with \teff=\teffvalIRD best reproduce the strengths of the FeH line of \target spectra. 
+        % We measured the EW of each FeH line by fitting a Gaussian profile to find the \teff at which the synthetic spectra best reproduce the EW by an iterative search.
+        The error was computed using the standard deviation of the \teff values derived from the 47 FeH absorption lines \citep[See Table 2 in][]{2022Ishikawa}. 
+
+        Using the same iterative method, we also fitted for the EW of each atomic absorption lines of Na, Mg, Ca, Ti, Cr, Mn, Fe, and Sr until the EW of each atomic line in the synthetic spectra matched those in the observed spectra. We took the average for all the lines to estimate [X/H] for an element X. We find a Fe abundance of \feh=\fehvalIRD. We also calculated the overall metallicity [M/H] as an error-weighted average of the abundances of all eight elements.
+
+        % As a first step, we estimated Teff assuming the solar metallicity. The average of the Teff estimates for the 47 lines was adopted as the best estimate. We temporarily determined the elemental abundances using the Teff estimate and, as a second step, we redetermined Teff adopting the iron abundance [Fe/H] as the metallicity of the atmospheric model grid. Its uncertainty was given as the sum of the statistical error (8 K), which was calculated by dividing the standard deviation of the 47 lines by the square root of the number of lines (σ/ √N), and the possible systematic error (100 K). We then adopted the resulting Teff to finally determined the elemental abundances. The procedure up to this point allowed the results of Teff and abundances to converge well within the measurement errors. 
+        
+    % \subsubsection{\isochrones} \label{sec:isochrones}
+        % To obtain the physical properties of \target, we utilized the Python package \isochrones \citep{2015MortonIsochrones}\footnote{\url{http://github.com/timothydmorton/isochrones}; v.2.1}
+        % that relies on the MESA Isochrones \& Stellar Tracks (\mist; Dotter 2016) grid to infer stellar parameters using a nested sampling scheme given photometric or spectroscopic data and other empirical constraints.
+        % In particular, we used 2MASS ($JHKs$) \citep{2006Skrutskie2MASS} and along with \gaia DR2 parallax \citep{2018BrownGaiaDR2} and extinction. We corrected the parallax for the offset found in \citet{2018StassunTorresGaiaOffset} while quadratically adding 0.1 mas to the uncertainty to account for systematics in the \gaia DR2 data \citep{2018LuriGaiaUnc}. Additionally, we used \teff, \logg, and \feh derived from spectroscopy (see Section~\ref{sec:spec}) or taken from the literature as additional priors. The results of \isochrones are summarized in Table~\ref{tab:star}. 
+
+    \subsubsection{Spectral Energy Distribution}
+The joint transit and RV fit adopts the mass and radius in its archived stellar-prior file, \adoptMass\ and \adoptRadius. Table~\ref{tab:star} lists the corresponding TIC entries and independent spectroscopic measurements. The ARIADNE rows summarize the archived evidence-weighted atmosphere-grid average without spectroscopic priors. The corresponding fit for TOI-5648 gives \neighborSedRadius~\rsun\ and an isochrone mass of \neighborSedMass~\msun. The IRD abundance of \fehvalIRD\ is compatible with solar. Separate collaborator SED products and the ARIADNE atmosphere-grid fit provide comparisons. Band-by-band deblending and the inputs to the collaborator fits could not be verified, so those products do not set the stellar priors.
+% (Note: Use \url{https://github.com/christopherburke/tess-web-exploder} to inspect if system is resolved in all catalogs).
+%Castelli \& Kurucz (Castelli \& Kurucz 2003), and Kurucz (Kurucz 1993)
+%The best-fiitting parameters are calculated using a kernel density estimation of the marginalized posterior samples, and the uncertainties are computed from the minimum highest density region at a 68 percent significance level.
+
+        % GEMS have been theoretically expected to have only earlier type M dwarf hosts (Burn et al. 2021), which agrees with current observations. The updated transiting GEMS sample still appears to show a higher occurrence rate for earlier type M dwarfs as opposed to the non-giants (Rp ≲ 8 R⊕). Conversely, the non-giants have been observed with all M-type hosts, and both lateM and early-M non-giants’ hosts span a wide range of metallicity (Figure 10).
+
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/toi_5671_sed.pdf}
+            \caption{Spectral energy distribution (SED) of \target. 
+            % \footnote{\url{http://vizier.cds.unistra.fr/vizier/sed/}
+            \label{fig:sed_target}}
+        \end{figure}
+
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/toi_5648_sed.pdf}
+            \caption{Spectral energy distribution (SED) of \companion. The inset shows the Gaia DR3 spectrum used in fitting the SED.
+            % \footnote{\url{http://vizier.cds.unistra.fr/vizier/sed/}
+            \label{fig:sed_companion}}
+        \end{figure}
+
+        % \begin{figure}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/sed_vizier_simbad.png}
+        %     \caption{Spectral energy distribution (SED) of \target produced by querying Simbad/Vizier catalog within 5" of the target position. 
+        %     % \footnote{\url{http://vizier.cds.unistra.fr/vizier/sed/}
+        %     \label{fig:sed}}
+        % \end{figure}
+
+        % \begin{figure}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/SED.pdf}
+        %     \caption{SED from ARIADNE. The PHOENIXv2 atmosphere model shown in black line is overlayed with the retrieved photometry marked as circles (also listed in Table~\ref{tab:star}) where their horizontal errorbars show the width of the filter bandpass. The violet diamonds are the synthetic photometry. Bottom: Residuals of the fit, normalized to the photometry errors.
+        %     }
+        %     \label{fig:sed}
+        % \end{figure}
+
+        % \begin{figure}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 30},width=\columnwidth]{figures/SED_TOI-5671.pdf}
+        %     \caption{SED of \target. The best-fit BT-Settl model shown in green line is overlayed with the retrieved photometry marked as red circles (also listed in Table~\ref{tab:star}) where their horizontal errorbars show the width of the filter bandpass. The blue squares are the integrated/synthetic photometry. 
+        %     }
+        %     \label{fig:sed}
+        % \end{figure}
+
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 30},width=\columnwidth]{figures/archival_imaging.png}
+\caption{Archival images of the comoving pair TOI-5648 and TOI-5671.
+            }
+            \label{fig:archival}
+        \end{figure}
+                
+        \begin{table}
+            \small
+            \centering
+            \caption{Stellar parameters for \target.}
+            \input{tables/tab_star}
+            \label{tab:star}
+            \begin{tablenotes}
+                \small
+                \item NOTE-- $^{\dagger}$excess noise added as per prescription.
+            \end{tablenotes}
+        \end{table}
+
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/rad_review.pdf}
+\caption{ARIADNE host radius by atmosphere grid and its evidence-weighted combination for the archived run without spectroscopic priors.
+            }
+            \label{fig:weighted_radius}
+        \end{figure}
+
+        \begin{figure*}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/CORNER_review.pdf}
+            \caption{Stellar parameters derived from SED fitting using ARIADNE. 
+            }
+            \label{fig:star_corner}
+        \end{figure*}
+        
+    \subsubsection{Stellar association}
+        We look for comoving stars using Comove. We queried stars within 25 pc around \target with a velocity difference vlim=5.0 \kms. We plot such stars in a color-magnitude diagram (CMD) shown in Figure~\ref{fig:cmd}.
+
+    \begin{figure*}
+        \centering
+        \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/TOI-5671cmd.png}
+        \caption{Color-magnitude diagram using Comove.}
+        \label{fig:cmd}
+    \end{figure*}
+
+    \subsubsection{Binary system orbit}
+The LOFTI calculation uses Gaia astrometry of the two resolved stars. The relative IRD velocities have an arbitrary zero point and do not measure the line-of-sight velocity difference of the pair. The projected orbital arcs permit a range of orientations. The longitude of the planetary ascending node is unknown, leaving the mutual inclination undetermined.
+%  Orbits for the Impatient (OFTI) rejection-sampling methodology described in Blunt et al. (2017). This implementation is publicly available on GitHub and described further in Pearce et al
+
+        
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/gaia_lofti.png}
+\caption{Projected binary orbits sampled by LOFTI from the Gaia astrometry.}
+            \label{fig:orbit}
+        \end{figure}
+        
+    \subsection{Planet characterization}\label{sec:planet}
+
+    \subsubsection{Periodic signal search} \label{sec:ql}
+We searched the archived sector 23 TGLC series with transit least squares after biweight detrending with a \tlsWindow\ window. The upper period bound was \tlsMax. The strongest peak occurs at \tlsRecovery\ (Fig.~\ref{fig:tglc_lcs}). This single-sector recovery is independent of the adopted joint ephemeris.
+
+        
+    \subsubsection{Transit modeling} \label{sec:transit_modeling}
+For the MuSCAT3 color test we fitted a circular orbit with a common transit center, impact parameter and scaled semimajor axis. We fixed quadratic limb darkening by passband and averaged each model over the corresponding exposure. Each band had a multiplicative baseline linear in time and airmass. We minimized the weighted squared residuals, profiling the baseline coefficients at each step. BIC used the maximized Gaussian data likelihood and included the baseline parameters. A single radius ratio is preferred over four independent ratios by $\Delta{\rm BIC}=$\colorBIC. The uncertainties in Fig.~\ref{fig:rprs} come from synchronized ten-minute bootstrap blocks using the linearized fit. They are conditional on the baseline, limb darkening and dilution.
+To estimate light from the resolved neighbor, we placed identical apertures opposite and transverse to the host around the brighter star. The median contaminating fractions in $g,r,i,z_s$ are \wingMedians. Resampling the frames and aperture orientations propagates this contribution into the accompanying band-specific radius ratios. The absolute radius in Table~\ref{tab:planet} retains the assumptions of the historical joint fit. The time-only baseline produces the largest change in $g$; instantaneous and exposure-integrated models yield nearly identical radius ratios for these data.
+The archived timing fit allows an offset for each observed transit relative to its own linear ephemeris. Its \ttvCount\ event-indexed posterior intervals accompany the electronic analysis. We do not infer a limit on additional companions from these offsets.
+%impact parameter \imppar,
+% The result of individual fits in different bandpasses are used for confirming achromaticity and eliminating false positives  (Section~\ref{sec:fpp_scenarios}). The result of joint transit modeling is used to derive robust planet and orbital parameters. We also fit an achromatic transit model on all follow-up light curves described in Section~\ref{sec:phot} to demonstrate that we could detect the signal on time and on target. We used uniform priors for all transit parameters the quadratic limb darkening coefficients $q_1$ and $q_2$ following \citet{2013KippingLimbdark}, where we used (truncated) Gaussian priors, with mean and standard deviation computed using \limbdark\footnote{\url{https://github.com/john-livingston/limbdark}}, which is a tool for Monte Carlo sampling an interpolated grid of the theoretical limb darkening coefficients (in the \tess and \muscat bandpasses) tabulated by \citet{2012ClaretLimbDarkening, 2017ClaretLimbDarkening} given \teff, \feh, and \logg of the host stars. We confirmed that this setup is justified because it yielded similar results even if we used limb darkening coefficients with wide uniform priors albeit with longer convergence time.
+% We ran the nested sampler in dynamic mode with 500 live points until it reached the prescribed 1\% tolerance criterion for convergence. Based on XXX posterior samples, we report the median and 68\% credible interval of the resulting marginalized posterior distributions in Table~\ref{tab:planet}. The \tess and \muscat light curves with best-fit transit models are shown in Figure~\ref{fig:lcs}.
+%%%TTV
+
+        \begin{figure*}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/chromatic_curves.pdf}
+            \caption{Best-fit chromatic transit model using MuSCAT3 data.}
+            \label{fig:m3}
+        \end{figure*}
+
+        \begin{figure}
+            \centering
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/chromatic_ratios.pdf}
+\caption{Band-specific radius ratios and central bootstrap intervals for a common transit chord.}
+            \label{fig:rprs}
+        \end{figure}
+
+        % \begin{figure*}
+        %     \centering
+        %     \includegraphics[clip,trim={0 0 0 0},width=\textwidth]{figures/ns_fit_b.pdf}
+        %     \caption{Results of joint fit of TESS+IRD data. Top: TESS light curves in all sectors. Bottom: IRD radial velocity.}
+        %     \label{fig:joint}
+        % \end{figure*}
+        
+    \subsubsection{RV modeling/Companion mass}
+We compared a constant relative velocity with a circular transit-phased orbit. In both models the systemic offset has a zero-centered Gaussian prior with standard deviation \rvPriorScale. White jitter and the dispersion of shared nightly offsets have independent uniform priors from zero to \rvPriorScale. We marginalized over those dispersions, the systemic offset and paired epoch--period draws from the photometry-only posterior. The orbit model used a uniform amplitude prior extending from zero to \kMax. Two scrambled numerical integrations give a Bayes factor of \rvBF\ in favor of the orbit. Leaving out each night in turn gives log Bayes factors from \looRange. The inferred amplitude is \nightK, with a one-sided \limitCoverage\ upper limit of \nightUpper. An edge-on orbit and the stellar-mass prior give an upper mass of \nightMassUpper. The reduction notebook excludes frames \irdReject. It gives no exposure-specific rejection reason. As a spectral check, we subtracted each IRD segment median and compared the median velocities on either side of the major water band. The blue-minus-red difference has a Spearman rank correlation of \specCorr\ with the nightly residuals over \rvNights\ independent nights. The shared spectral data and small sample limit its interpretation.
+
+        
+        \begin{figure}
+            \begin{center}
+            \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/rv_nightly.pdf}
+\caption{IRD relative velocities and posterior mean orbit including the systemic offset. Residuals retain shared nightly offsets. Error bars are internal exposure uncertainties.
+            \label{fig:rv}}
+            \end{center}
+        \end{figure}
+
+        \begin{table*}
+            \centering
+            \input{tables/tab_planet}
+\caption{Conditional planet parameters from the joint MuSCAT3 and IRD fit.}
+
+            \label{tab:planet}
+        \end{table*}
+
+    \subsubsection{Joint fitting of photometry and RV}
+Table~\ref{tab:planet} uses the archived joint fit with four MuSCAT3 passbands and IRD. It uses a Matérn-$3/2$ RV Gaussian process and omits TESS. The limiting covariance at time lag $\tau$ is $\sigma^2(1+x)\exp(-x)$, where $x=\sqrt{3}|\tau|/\rho$. The fit adopts a Gaussian period prior of \periodPrior\ and bounds the RV amplitude below by \kMin. Its posterior describes the system conditional on the planet model. The separate evidence calculation above admits zero amplitude. At the reference epoch the joint epoch--period covariance is \epCov.
+
+        % \citep{2023Sagear}
+        % multi-planet hosts are significantly more metal-poor than those hosting a single planet.  Moreover, we find that host star metallicity decreases with increasing planet multiplicity
+        % \citep{2023Rodriguez} 
+    
+    \subsection{False positive analysis} \label{sec:fpp}
+KeplerCam and the resolved MuSCAT3 data place the transit on the fainter component. Resampling whole orbital cycles in the TGLC series gives an odd-minus-even depth difference of \oddDiff. At phase one-half the one-sided \limitCoverage\ upper bound on the duration-matched secondary depth is \secondaryLimit. The accompanying phase grid gives pointwise limits and the number of sampled eclipses.
+We compared the joint mid-transit depth uncertainties with coeval triples drawn from nonrotating MIST SDSS grids \citep{2016DotterMIST0,2016ChoiMIST1}. We varied host mass across the adopted uncertainty, metallicity, stellar age (\ngridAges), the masses of both eclipsing stars, and eclipse impact parameter. We used SDSS as a proxy for the MuSCAT3 passbands and fixed the eclipsed star's limb darkening to the host prescription. At least one geometry falls inside the joint depth contour for \hebCompatible\ of \hebGridSize\ grid entries, including \hebEqual\ equal-mass entries. These counts test depth compatibility only. They depend on the grid spacing and carry no occurrence weights. Even a total eclipse would require a contaminant contributing at least the measured fractional depth of the aperture flux. For a total eclipse this gives a maximum $z_s$ contrast of \optContrast. Translating the PHARO constraint to an optical band requires the contaminant color and the fraction of its light in the aperture. We integrated 2MASS field counts over the resolved aperture assuming alternative fixed optical-minus-infrared colors and a sharp PHARO threshold. The archived estimates describe cataloged sources under those assumptions. For a circular equal-mass M-dwarf binary at the transit period the any-eclipse geometric factor is \backgroundGeometry; the occurrence of such binaries and their chance of matching the depth introduce further factors. We lack calibrated scenario probabilities for this extraction and therefore report neither a system false-positive probability nor a nearby-source false-positive probability.
+%Section 3.1.5 of
+%and NFPP=\triceratopsNFPP (indicating that no nearby resolved stars were found to be capable of producing the observed transit).
+
+            
+        % \begin{figure*}
+        %     \centering
+        %     \includegraphics[width=0.8\textwidth]{figures/figure14.png}
+        %     \caption{\target (marked as star) in the context of other known transiting giant planets orbiting M dwarfs (gray points).}
+        %     \label{fig:context}
+        % \end{figure*}
+    
+\section{Discussion} \label{sec:discussion}
+    
+    \subsection{Context}
+
+        
+The context panels use the archived NASA Exoplanet Archive snapshot. The selection requires a host temperature at most \sampleTemp\ and a planet radius above \sampleRadius. The star symbol uses the conditional joint fit in Table~\ref{tab:planet}. The heterogeneous catalog and mass selection preclude an occurrence-rate interpretation.
+% See Table 4 in \citet{2024Han} which summarizes 17 transiting GEMS with with $\geq 3 \sigma$ mass measurements.
+
+        % \citep{2024bKanodia}
+        % \citep{2024Muller}
+        
+
+    % \subsection{Possible GEMS formation}
+
+    % \subsection{The planet-metallicity correlation of GEMS}
+
+%is this detectable with JWST?
+
+        
+        % TATOO: Tidal-chronology standalone tool to estimate the age of massive close-in planetary systems:
+        % https://ui.adsabs.harvard.edu/abs/2020A%26A...641A..38G/abstract
+
+    \subsection{Planets in binary systems}
+
+        The characteristics of planets in multi-star systems remain largely unexplored despite many planets being already known to reside in binary/triple systems. %How many exactly?
+
+        In fact, one third of nearby solar-type stars have at least one companion \citep{2010Raghavan}. However, the effects of stellar multiplicity on planetary architecture and orbital dynamics are still poorly understood.
+
+        For giant planets discovered by RV observations, \citet{2021Hirsch} reported that the planet occurrence rate in binaries with a separation$<$100AU is significantly smaller than in binaries with a separation$>$100AU or single stars. \citet{2021Fontanive} found giant planets with masses above 0.1\mjup are more frequently seen than small sub-Jovian planets in binary systems, which is supported by the simulations from \citet{2022Cadman}.
+
+        Companions at separation farther than 500-1000 AU are expected to form through instabilities in star-forming clouds.
+
+        \citet{2024Zhang} found that TOIs with significant proper motion anomalies exhibit lower Gaia differential velocities in comparison to field stars with significant proper motion anomalies, suggesting that planets are more likely to form in binary systems with low-mass substellar companions or stellar companions at wider separation, as in this wide pair.
+        
+        The presence of an additional star(s) in a system, especially at separations less than 50 AU, can impact planet formation and survival (e.g.,  Cieza et al. 2009; Harris et al. 2012; Kraus et al. 2012, 2016;Zurlo et al. 2020; Moe \& Kratter 2021)
+        
+        However, the effect of multiplicity is less for planets in wide binaries.
+
+
+\subsection{Planet-star mass ratio}
+    
+Figure~\ref{fig:mass_ratio} compares the conditional companion-to-host mass ratio with cataloged transiting planets that have measured masses.
+
+    
+    \begin{figure}
+        \centering
+        \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/mass_radius_review.png}
+\caption{Catalog mass and radius, colored by discovery method. Fainter symbols flag catalog-calculated values as classified in the archived plotting script.}
+        \label{fig:mass_radius}
+    \end{figure}
+
+    \begin{figure}
+        \centering
+        \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/period_radius_review.png}
+\caption{Orbital period and radius for the same temperature and radius selection.}
+        \label{fig:period_radius}
+    \end{figure}
+
+    \begin{figure}
+        \centering
+        \includegraphics[clip,trim={0 0 0 0},width=\columnwidth]{figures/mass_ratio_review.png}
+\caption{Mass ratio versus period for transiting comparison planets with measured masses and without catalog limit flags on planet mass, host mass or radius.}
+        \label{fig:mass_ratio}
+    \end{figure}
+
+\section{Summary and future prospects} \label{sec:conclusions}
+    
+The observed transit belongs to TOI-5671. The transit shape and velocities are consistent with a giant planet, while close eclipsing blends remain viable. Additional independent RV nights would test the stability of the mass estimate. 2MASS resolves the host ($J=$\jHost) and the brighter companion ($J=$\jNeighbor). The sub-Jovian calibration of \citet{2018Kempton} does not cover this candidate radius. We therefore defer a quantitative atmospheric signal-to-noise prediction.
+
+    
+\section*{Acknowledgements}
+    Funding for the TESS mission is provided by NASA's Science Mission Directorate. We acknowledge the use of public TESS data from pipelines at the TESS Science Office and at the TESS Science Processing Operations Center. This research has made use of the Exoplanet Follow-up Observation Program website, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program. This paper includes data collected by the TESS mission that are publicly available from the Mikulski Archive for Space Telescopes (MAST).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Data availability}
+The TESS full-frame images are available through MAST. The project repository contains the MuSCAT3 and IRD joint-fit configuration, derived time series, validation notebooks and figure scripts (\url{https://github.com/jpdeleon/toi5671}). The resolved extraction also uses the MuSCAT3 observing archive.
+
+    
+%%%%%%%%%%%%%%%%%%%% REFERENCES %%%%%%%%%%%%%%%%%%
+
+% The best way to enter references is to use BibTeX:
+
+\bibliographystyle{mnras}
+\bibliography{ref} % if your bibtex file is called example.bib
+
+% Alternatively you could enter them by hand, like this:
+% This method is tedious and prone to error if you have lots of references
+% \begin{thebibliography}{99}
+% \bibitem[\protect\citeauthoryear{Author}{2012}]{Author2012}
+% Author A.~N., 2013, Journal of Improbable Astronomy, 1, 1
+% \bibitem[\protect\citeauthoryear{Others}{2013}]{Others2013}
+% Others S., 2012, Journal of Interesting Stuff, 17, 198
+% \end{thebibliography}
+
+%%%%%%%%%%%%%%%%% APPENDICES %%%%%%%%%%%%%%%%%%%%%
+
+% \appendix
+% \renewcommand\thefigure{\thesection.\arabic{figure}}
+% \renewcommand\thetable{\thesection.\arabic{table}}
+
+        
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Affiliations \newline
+$^{1}$Department of Astronomy, Graduate School of Science, The University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan\\
+$^{2}$Astrobiology Center, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan\\
+$^{3}$National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan\\
+$^{4}$Department of Astronomical Science, The Graduate University for Advanced Studies, SOKENDAI, 2-21-1, Osawa, Mitaka, Tokyo, 181-8588, Japan\\
+% $^{5}$N\'ucleo de Astronom\'ia, Facultad de Ingenier\'ia y Ciencias, Universidad Diego Portales, Av. Ej\'ercito 441, Santiago, Chile Centro de Astrof\'isica y Tecnolog\'ias Afines (CATA), Casilla 36-D, Santiago, Chile\\
+% $^{6}$Universidad de Chile, Camino el Observatorio, 1515, Las Condes, Santiago, Chile\\
+% $^{7}$University of Southern Queensland, Centre for Astrophysics, West Street, Toowoomba, QLD 4350 Australia\\
+% $^{8}$Department of Astrophysical Sciences, Princeton University, 4 Ivy Lane, Princeton, NJ 08544, USA\\
+% $^{9}$Department of Astronomy, University of Florida, 211 Bryant Space Science Center, Gainesville, FL, 32611, USA\\
+% $^{10}$Department of Physics, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK\\
+% $^{11}$NASA Exoplanet Science Institute, California Institute of Technology, Pasadena, CA 91106, USA\\
+% $^{12}$Department of Physics and Institute for Research on Exoplanets, Universit{' e} de Montr{' e}al, Montr{' e}al, QC, Canada\\
+% $^{13}$Department of Physics and Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA\\
+% $^{14}$Department of Astronomy, The University of Texas at Austin, TX 78712, USA\\
+% $^{15}$CASA, University of Colorado, Boulder, CO 80309, USA\\
+% $^{16}$Las Cumbres Observatory, Goleta CA 93117, USA\\
+% $^{17}$Mullard Space Science Laboratory, University College London, Holmbury St Mary, Dorking, Surrey, RH5 6NT, UK\\
+% $^{18}$Center for Astrophysics | Harvard \& Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA\\
+% $^{19}$George Mason University, 4400 University Drive, Fairfax, VA, 22030, USA\\
+% $^{20}$Department of Physics and Astronomy, University of Kansas, 1082 Malott, 1251 Wescoe Hall Dr. Lawrence, KS 66045, USA\\
+% $^{21}$NASA Astrobiology Institute's Virtual Planetary Laboratory, USA\\
+% $^{22}$Department of Astronomy, University of Maryland, College Park, MD 20742, USA\\
+% $^{23}$Department of Physics and Astronomy, University of New Mexico, 210 Yale Blvd NE, Albuquerque, NM 87106, USA\\
+% $^{24}$Department of Astronomy, University of California, Berkeley, Berkeley, CA, USA\\
+% $^{25}$Komaba Institute for Science, The University of Tokyo, 3-8-1 Komaba, Meguro, Tokyo 153-8902, Japan\\
+% $^{26}$Instituto de Astrof{' i}sica de Canarias, V{' i}a L{' a}ctea s/n, E-38205 La Laguna, Tenerife, Spain\\
+% $^{27}$Department of Astronomy and Tsinghua Centre for Astrophysics, Tsinghua University, Beijing 100084, China\\
+% $^{28}$Centre for Exoplanets and Habitability, University of Warwick, Gibbet Hill Road, Coventry CV4 7AL, UK\\
+% $^{29}$Centro de Astrobiolog{' i}a (CSIC-INTA), Carretera de Ajalvir km 4, E-28850 Torrej{' o}n de Ardoz, Madrid, Spain\\
+% $^{30}$Wesleyan University, Middletown, CT 06459, USA\\
+% $^{31}$NASA Ames Research Center, Moffett Field, CA 94035, USA\\
+% $^{32}$Intelligent Systems Division, NASA Ames Research Center, Moffett Field, CA 94035, USA\\
+% $^{33}$Department of Earth and Planetary Sciences, University of California, Riverside, CA 92521, USA\\
+% $^{34}$School of Physics and Astronomy, University of Leicester, Leicester LE1 7RH, UK\\
+% $^{35}$Department of Physics and Astronomy, University of Louisville, Louisville, KY 40292, USA\\
+% $^{36}$School of Astronomy and Space Science, Key Laboratory of Modern Astronomy and Astrophysics in Ministry of Education, Nanjing University, Nanjing 210046, Jiangsu, China\\
+% $^{37}$Observatoire de Gen{' e}ve, Chemin Pegasi 51, 1290 Versoix, Switzerland\\
+% $^{38}$NASA Jet Propulsion Laboratory, Pasadena, CA, USA\\
+% $^{39}$Instituto de Astrof{' i}sica de Canarias, 38205 La Laguna, Tenerife, Spain\\
+% $^{40}$Department of Multi-Disciplinary Sciences, Graduate School of Arts and Sciences, The University of Tokyo, 3-8-1 Komaba, Meguro, Tokyo 153-8902, Japan\\
+% $^{41}$George Mason University, 4400 University Drive MS 3F3, Fairfax, VA 22030, USA\\
+% $^{42}$Las Cumbres Observatory Global Telescope, 6740 Cortona Dr., Suite 102, Goleta, CA 93111, USA\\
+% $^{43}$Department of Physics, University of California, Santa Barbara, CA 93106-9530, USA\\
+% $^{44}$Departamento de Matem{' a}tica y F{' i}sica Aplicadas, Universidad Cat{' o}lica de la Sant{' i}Ă‚ ­sima Concepci{' o}n, Alonso de Rivera 2850, Concepci{' o}n, Chile\\
+% $^{45}$NASA Goddard Space Flight Center, 8800 Greenbelt Rd, Greenbelt, MD 20771, USA\\
+% $^{46}$Department of Earth, Atmospheric and Planetary Sciences, Massachusetts Institute of Technology, Cambridge, MA 02139, USA\\
+% $^{47}$Department of Aeronautics and Astronautics, MIT, 77 Massachusetts Avenue, Cambridge, MA 02139, USA\\
+% $^{48}$Institute of Planetary Research, German Aerospace Center (DLR), Rutherfordstr. 2, 12489 Berlin, Germany\\
+% $^{49}$Department of Physics and Astronomy, Vanderbilt University, VU Station 1807, Nashville, TN 37235, USA\\
+% $^{50}$Department of Physics, Fisk University, Nashville, TN 37208, USA\\
+% $^{51}$Perth Exoplanet Survey Telescope, Perth, Western Australia\\
+% $^{52}$Exoplanetary Science at UNSW, School of Physics, UNSW Sydney, NSW 2052, Australia\\
+% $^{53}$Shanghai Astronomical Observatory, Chinese Academy of Sciences, Shanghai 200030, China\\
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Don't change these lines
+\bsp	% typesetting comment
+\label{lastpage}
+\end{document}
+
+% End of mnras_template.tex
+
